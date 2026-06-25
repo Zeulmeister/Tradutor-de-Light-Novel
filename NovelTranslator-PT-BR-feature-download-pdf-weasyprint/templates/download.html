@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Download Your Translation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-xl w-full text-center">
+        <svg class="mx-auto h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h1 class="text-2xl font-bold mt-4 text-gray-900">Translation Complete!</h1>
+        <p class="text-gray-600 mt-2 mb-6">Your translated chapters are ready.</p>
+        <div class="space-y-6">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Generate High-Quality PDF</h2>
+                <form action="/start_pdf_job/{{ session_id }}" method="POST">
+                    <div class="mb-4">
+                        <p class="text-gray-600 mb-2">Choose a reading theme:</p>
+                        <div class="flex justify-center space-x-6">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="theme" value="light" class="form-radio h-4 w-4 text-violet-600 border-gray-300 focus:ring-violet-500" checked>
+                                <span class="text-gray-700">Light</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="theme" value="dark" class="form-radio h-4 w-4 text-violet-600 border-gray-300 focus:ring-violet-500">
+                                <span class="text-gray-700">Dark</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full inline-flex justify-center py-3 px-6 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Generate PDF
+                    </button>
+                </form>
+            </div>
+            <div class="border-t border-gray-200 pt-6">
+                <a href="/read" class="w-full inline-flex justify-center py-3 px-6 border border-gray-300 rounded-md shadow-sm text-lg font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500">
+                    Read Chapters in Browser (HTML)
+                </a>
+            </div>
+        </div>
+        <div class="mt-8">
+            <a href="/" class="text-sm text-violet-600 hover:text-violet-800">
+                Translate another document
+            </a>
+        </div>
+    </div>
+</body>
+</html>

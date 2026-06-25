@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Translated Chapters</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-2xl w-full">
+        <h1 class="text-3xl font-bold mb-6 text-center text-gray-900">Read Translated Chapters</h1>
+        <div class="space-y-4">
+            {% for chapter in chapters %}
+            <a href="/session/{{ session_id }}/{{ chapter.filename }}" target="_blank" class="block p-4 rounded-lg border border-gray-200 hover:bg-gray-50">
+                <span class="text-lg font-medium text-violet-700">{{ chapter.title }}</span>
+            </a>
+            {% else %}
+            <p class="text-center text-gray-500">No chapters were translated successfully.</p>
+            {% endfor %}
+        </div>
+        <div class="mt-8 text-center">
+            <a href="/" class="text-sm text-violet-600 hover:text-violet-800">
+                Translate another document
+            </a>
+        </div>
+    </div>
+</body>
+</html>

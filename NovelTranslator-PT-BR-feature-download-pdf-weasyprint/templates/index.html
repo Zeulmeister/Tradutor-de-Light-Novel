@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Light Novel Translator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-xl w-full">
+        <h1 class="text-3xl font-bold mb-6 text-center text-gray-900">Advanced Light Novel Translator</h1>
+        <p class="text-center text-gray-600 mb-8">Upload your English light novel PDF and get a professional Brazilian Portuguese translation, chapter by chapter, ready to read in your browser or download as a ZIP file.</p>
+
+        {% if error_message %}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <strong class="font-bold">Error:</strong>
+            <span class="block sm:inline">{{ error_message }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-6">
+            <div>
+                <label for="novel_title" class="block text-sm font-medium text-gray-700 mb-2">Título da Obra (Opcional, para capa do PDF)</label>
+                <input type="text" name="novel_title" id="novel_title" placeholder="Ex: Classroom of the Elite" class="block w-full text-sm text-gray-800 p-2 border border-gray-300 rounded-md focus:ring-violet-500 focus:border-violet-500">
+            </div>
+            <div>
+                <label for="api_key" class="block text-sm font-medium text-gray-700 mb-2">Gemini API Key</label>
+                <input type="password" name="api_key" id="api_key" placeholder="Insira sua chave API do Gemini" class="block w-full text-sm text-gray-800 p-2 border border-gray-300 rounded-md focus:ring-violet-500 focus:border-violet-500" {% if has_api_key %}value="Environment Key Loaded" disabled{% else %}required{% endif %}>
+                {% if has_api_key %}
+                <p class="text-xs text-green-600 mt-1">✓ Chave de API carregada automaticamente das variáveis de ambiente.</p>
+                {% else %}
+                <p class="text-xs text-gray-500 mt-1">Obtenha uma chave gratuita em <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-violet-600 underline">Google AI Studio</a>.</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="pdf_file" class="block text-sm font-medium text-gray-700 mb-2">Select Light Novel PDF</label>
+                <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100">
+            </div>
+            <div>
+                <input type="submit" value="Upload and Process Chapters" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 cursor-pointer">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

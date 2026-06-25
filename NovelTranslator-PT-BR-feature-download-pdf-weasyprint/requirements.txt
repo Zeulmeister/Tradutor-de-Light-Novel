@@ -1,0 +1,7 @@
+Flask
+PyMuPDF
+google-generativeai
+Pillow
+Flask-Limiter
+python-magic-bin
+WeasyPrint

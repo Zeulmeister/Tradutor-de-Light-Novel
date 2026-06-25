@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select a Chapter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-2xl w-full">
+        <h1 class="text-3xl font-bold mb-6 text-center text-gray-900">Select a Chapter to Translate</h1>
+        <p class="text-center text-gray-600 mb-8">Choose one or more chapters detected from your PDF to proceed with the translation.</p>
+        <form action="/translate" method="post">
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-200">
+                <span class="text-sm font-medium text-gray-505">Chapters ({{ chapters|length }})</span>
+                <label class="flex items-center cursor-pointer space-x-2 text-sm text-violet-600 hover:text-violet-805 font-semibold">
+                    <input type="checkbox" id="select-all" class="h-4 w-4 text-violet-600 border-gray-300 focus:ring-violet-500 rounded">
+                    <span>Select All</span>
+                </label>
+            </div>
+            <div class="space-y-4">
+                {% for chapter_title in chapters %}
+                <label for="chapter{{ loop.index0 }}" class="block p-4 rounded-lg border border-gray-200 hover:bg-gray-50 has-[:checked]:bg-violet-50 has-[:checked]:border-violet-400">
+                    <div class="flex items-center">
+                        <input type="checkbox" name="chapters" value="{{ loop.index0 }}" id="chapter{{ loop.index0 }}" class="h-4 w-4 text-violet-600 border-gray-300 focus:ring-violet-500 rounded">
+                        <span class="ml-4 text-lg font-medium text-gray-800">{{ chapter_title }}</span>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+            <div class="mt-8">
+                <input type="submit" value="Translate Selected Chapters" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 cursor-pointer">
+            </div>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectAllCheckbox = document.getElementById('select-all');
+            const chapterCheckboxes = document.querySelectorAll('input[name="chapters"]');
+            
+            selectAllCheckbox.addEventListener('change', () => {
+                const isChecked = selectAllCheckbox.checked;
+                chapterCheckboxes.forEach(cb => {
+                    cb.checked = isChecked;
+                });
+            });
+            
+            chapterCheckboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const allChecked = Array.from(chapterCheckboxes).every(c => c.checked);
+                    const noneChecked = Array.from(chapterCheckboxes).every(c => !c.checked);
+                    
+                    if (allChecked) {
+                        selectAllCheckbox.checked = true;
+                        selectAllCheckbox.indeterminate = false;
+                    } else if (noneChecked) {
+                        selectAllCheckbox.checked = false;
+                        selectAllCheckbox.indeterminate = false;
+                    } else {
+                        selectAllCheckbox.checked = false;
+                        selectAllCheckbox.indeterminate = true;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing Translation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-xl w-full text-center">
+        <h1 id="main-heading" class="text-3xl font-bold mb-4 text-gray-900">Processing...</h1>
+        <p id="sub-heading" class="text-gray-600 mb-6">Your document is being processed. This may take a few moments. Please do not close this page.</p>
+        <div class="w-full bg-gray-200 rounded-full h-6 mb-4">
+            <div id="progress-bar" class="bg-violet-600 h-6 rounded-full text-center text-white text-sm leading-6" style="width: 0%; transition: width 0.5s ease-in-out;">0%</div>
+        </div>
+        <p id="progress-message" class="text-lg text-violet-700 font-semibold"></p>
+    </div>
+
+    <script>
+        function checkStatus() {
+            fetch('/check_status')
+                .then(response => response.json())
+                .then(data => {
+                    const mainHeading = document.getElementById('main-heading');
+                    const subHeading = document.getElementById('sub-heading');
+                    const progressMessage = document.getElementById('progress-message');
+                    const progressBar = document.getElementById('progress-bar');
+
+                    // Update UI text based on job type
+                    if (data.status && data.status.startsWith('PDF')) {
+                        mainHeading.textContent = 'Generating PDF...';
+                        subHeading.textContent = 'Your PDF is being created. This can take a moment for large documents.';
+                    } else {
+                        mainHeading.textContent = 'Translation in Progress...';
+                        subHeading.textContent = 'Your chapters are being translated. Please wait.';
+                    }
+
+                    if (data.message) {
+                        progressMessage.textContent = data.message;
+                    }
+
+                    if (data.percentage !== undefined) {
+                        progressBar.style.width = data.percentage + '%';
+                        progressBar.textContent = data.percentage + '%';
+                    }
+
+                    if (data.status === 'COMPLETE') {
+                        progressBar.style.width = '100%';
+                        progressBar.textContent = '100%';
+                        progressMessage.textContent = 'Translation complete! Redirecting...';
+                        // Redirect to the download page where PDF options are shown
+                        setTimeout(() => { window.location.href = '/download'; }, 1500);
+                    } else if (data.status === 'PDF_COMPLETE') {
+                        progressBar.style.width = '100%';
+                        progressBar.textContent = '100%';
+                        progressBar.classList.remove('bg-violet-600');
+                        progressBar.classList.add('bg-green-600');
+                        progressMessage.textContent = 'PDF generated successfully! Redirecting to download...';
+                        // Redirect to the PDF download link
+                        const sessionId = "{{ session['session_folder'] }}"; // Get session_id from Flask
+                        setTimeout(() => { window.location.href = `/download_pdf/${sessionId}`; }, 1500);
+                    } else if (data.status === 'ERROR') {
+                        progressMessage.textContent = 'An error occurred: ' + data.message;
+                        progressBar.style.backgroundColor = '#DC2626'; // Red color for error
+                    } else {
+                        // Continue polling for 'PROCESSING' or 'PDF_PROCESSING'
+                        setTimeout(checkStatus, 2000);
+                    }
+                })
+                .catch(err => {
+                    console.error('Error checking status:', err);
+                    const progressMessage = document.getElementById('progress-message');
+                    progressMessage.textContent = 'Error connecting to server. Please wait...';
+                    setTimeout(checkStatus, 5000); // Wait longer before retrying
+                });
+        }
+
+        // Start checking after a brief delay
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(checkStatus, 1000);
+        });
+    </script>
+</body>
+</html>
